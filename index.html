@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Screen Recorder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Screen Recorder</h1>
+      <p class="subtitle">Record your screen directly in the browser</p>
+    </header>
+
+    <main>
+      <div class="preview-container" id="previewContainer">
+        <video id="preview" autoplay muted playsinline></video>
+        <div class="preview-placeholder" id="placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+          </svg>
+          <p>Preview will appear here</p>
+        </div>
+        <div class="recording-badge" id="recordingBadge">
+          <span class="dot"></span> REC
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="options">
+          <label class="option">
+            <input type="checkbox" id="audioToggle" />
+            <span>Record microphone audio</span>
+          </label>
+        </div>
+
+        <div class="buttons">
+          <button id="startBtn" class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="10"/>
+            </svg>
+            Start Recording
+          </button>
+          <button id="stopBtn" class="btn btn-danger" disabled>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="4" y="4" width="16" height="16" rx="2"/>
+            </svg>
+            Stop Recording
+          </button>
+        </div>
+      </div>
+
+      <div class="recordings" id="recordingsList">
+        <h2>Recordings</h2>
+        <p class="empty-state" id="emptyState">No recordings yet. Start recording to see them here.</p>
+        <ul id="recordingsUl"></ul>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
