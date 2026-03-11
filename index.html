@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Screen Recorder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Screen Recorder</h1>
+      <p class="subtitle">Record your screen directly in the browser</p>
+    </header>
+
+    <main>
+      <!-- Shared preview (hidden in open mode) -->
+      <div class="preview-container" id="previewContainer">
+        <video id="preview" autoplay muted playsinline></video>
+        <div class="preview-placeholder" id="placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+          </svg>
+          <p>Preview will appear here</p>
+        </div>
+        <div class="recording-badge" id="recordingBadge">
+          <span class="dot"></span> REC
+        </div>
+      </div>
+
+      <!-- VID PANEL -->
+      <div class="mode-panel is-active" id="panel-vid">
+        <div class="controls">
+          <div class="options">
+            <label class="option">
+              <input type="checkbox" id="audioToggle" />
+              <span>Record microphone audio</span>
+            </label>
+          </div>
+          <div class="buttons">
+            <button id="startBtn" class="btn btn-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="10"/>
+              </svg>
+              Start Recording
+            </button>
+            <button id="stopBtn" class="btn btn-danger" disabled>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="4" y="4" width="16" height="16" rx="2"/>
+              </svg>
+              Stop Recording
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STILL PANEL -->
+      <div class="mode-panel" id="panel-still">
+        <div class="controls">
+          <p class="still-hint">Capture a still image from your screen</p>
+          <div class="buttons">
+            <button id="shareScreenBtn" class="btn btn-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <path d="M8 21h8M12 17v4"/>
+              </svg>
+              Share Screen
+            </button>
+            <button id="captureBtn" class="btn btn-outline" disabled>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              Capture Still
+            </button>
+          </div>
+        </div>
+        <div class="recordings" id="capturedImages" style="display:none">
+          <h2>Captured Stills</h2>
+          <ul id="capturedList"></ul>
+        </div>
+      </div>
+
+      <!-- OPEN PANEL -->
+      <div class="mode-panel" id="panel-open">
+        <div class="recordings" id="recordingsList">
+          <h2>Recordings</h2>
+          <p class="empty-state" id="emptyState">No recordings yet. Start recording to see them here.</p>
+          <ul id="recordingsUl"></ul>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating nav toolbar -->
+  <nav class="float-nav" id="floatNav">
+    <canvas class="nav-grain" id="navGrain"></canvas>
+    <div class="nav-ambient"></div>
+
+    <!-- Sliding gold indicator ring -->
+    <div class="nav-indicator" id="navIndicator">
+      <div class="ind-glow"></div>
+      <div class="ind-clip">
+        <div class="ind-spin"></div>
+        <div class="ind-plate"></div>
+      </div>
+    </div>
+
+    <button class="nav-btn is-active" data-mode="vid">
+      <!-- Video camera icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 10l4.553-2.276A1 1 0 0121 8.723v6.554a1 1 0 01-1.447.894L15 14"/>
+        <rect x="2" y="6" width="13" height="12" rx="2"/>
+      </svg>
+      <span>vid</span>
+    </button>
+
+    <div class="nav-sep"></div>
+
+    <button class="nav-btn" data-mode="still">
+      <!-- Camera icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </svg>
+      <span>still</span>
+    </button>
+
+    <div class="nav-sep"></div>
+
+    <button class="nav-btn" data-mode="open">
+      <!-- Grid / library icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3"  y="3"  width="7" height="7"/>
+        <rect x="14" y="3"  width="7" height="7"/>
+        <rect x="14" y="14" width="7" height="7"/>
+        <rect x="3"  y="14" width="7" height="7"/>
+      </svg>
+      <span>open</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
